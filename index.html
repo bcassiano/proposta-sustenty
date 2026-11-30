@@ -303,6 +303,249 @@
       }
     }
 
+
+    /* =====================================================================
+       APPLE LIQUID GLASS (HIG: Hierarchy, Harmony, Consistency)
+       Applied to Floating Navigation Layer & Transient Interactive Controls
+       ===================================================================== */
+    body {
+      background:
+        radial-gradient(900px 560px at 8% 12%, rgba(11, 31, 58, 0.10), transparent 62%),
+        radial-gradient(760px 520px at 92% 18%, rgba(200, 30, 36, 0.055), transparent 58%),
+        radial-gradient(680px 520px at 14% 88%, rgba(22, 50, 91, 0.08), transparent 60%),
+        #EEF2F7;
+      background-attachment: fixed;
+    }
+
+    /* Floating Liquid Glass Navigation Rail */
+    .shell {
+      grid-template-columns: 294px minmax(0, 1fr);
+    }
+    .rail {
+      position: sticky;
+      top: 16px;
+      height: calc(100vh - 32px);
+      margin: 16px 0 16px 16px;
+      border-radius: 22px;
+      padding: 24px 20px;
+      background: linear-gradient(
+        155deg,
+        rgba(17, 43, 79, 0.84) 0%,
+        rgba(11, 31, 58, 0.78) 55%,
+        rgba(8, 22, 43, 0.88) 100%
+      );
+      backdrop-filter: blur(24px) saturate(185%) brightness(1.06);
+      -webkit-backdrop-filter: blur(24px) saturate(185%) brightness(1.06);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-right: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.36),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.28),
+        0 24px 48px -16px rgba(11, 31, 58, 0.42),
+        0 0 0 1px rgba(200, 30, 36, 0.18);
+      overflow-x: hidden;
+      isolation: isolate;
+    }
+    /* Specular light refraction layer that gently reacts to pointer */
+    .rail::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(
+        340px circle at var(--mx, 30%) var(--my, 18%),
+        rgba(255, 255, 255, 0.15),
+        rgba(255, 255, 255, 0.03) 45%,
+        transparent 72%
+      );
+      opacity: 0.9;
+      z-index: 0;
+    }
+    .rail > * {
+      position: relative;
+      z-index: 1;
+    }
+    /* Subtle Crimson Glass Accent Bar at top of floating rail */
+    .rail::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 24px;
+      right: 24px;
+      height: 3px;
+      border-radius: 0 0 6px 6px;
+      background: linear-gradient(90deg, transparent, #C81E24 25%, #E3343B 50%, #C81E24 75%, transparent);
+      opacity: 0.95;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .rail-nav a {
+      border: 1px solid transparent;
+      border-radius: 10px;
+      transition: background 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .rail-nav a:hover {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(255, 255, 255, 0.20);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
+      transform: translateX(2px);
+    }
+
+    /* Inner Frosted Glass Summary Pocket */
+    .rail-summary {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05));
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.30),
+        0 10px 24px -10px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Liquid Glass Tactile Buttons */
+    .btn {
+      border-radius: 10px;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  background 0.2s ease;
+    }
+    .btn-copper {
+      background: linear-gradient(180deg, rgba(218, 38, 45, 0.95) 0%, rgba(186, 22, 28, 0.96) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.40),
+        0 8px 20px -6px rgba(200, 30, 36, 0.55);
+    }
+    .btn-copper:hover {
+      background: linear-gradient(180deg, rgba(230, 44, 51, 0.98) 0%, rgba(163, 22, 27, 0.98) 100%);
+      transform: translateY(-1px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.48),
+        0 12px 24px -6px rgba(200, 30, 36, 0.65);
+    }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    }
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.16);
+      transform: translateY(-1px);
+    }
+
+    /* Content Layer: Clean, High-Legibility Paper Surfaces with Subtle Optical Rim */
+    .cover,
+    .section-block {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px) saturate(135%);
+      -webkit-backdrop-filter: blur(12px) saturate(135%);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      border-radius: 16px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 12px 32px -16px rgba(11, 31, 58, 0.12),
+        0 1px 3px rgba(11, 31, 58, 0.05);
+    }
+    .cover {
+      border-top: 4px solid var(--navy);
+    }
+
+    /* Transient Interactive Controls inside Content (Apple HIG Exception) */
+    .preset-btn,
+    .tier-option,
+    .addon-card,
+    .infra-card,
+    .pay-card {
+      border-radius: 12px;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.18s ease,
+                  background 0.18s ease;
+    }
+    .preset-btn:hover,
+    .tier-option:hover,
+    .addon-card:hover,
+    .infra-card:hover,
+    .pay-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px -10px rgba(11, 31, 58, 0.18);
+    }
+    .preset-btn.active {
+      background: linear-gradient(155deg, rgba(16, 42, 78, 0.96), rgba(11, 31, 58, 0.92));
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        0 14px 28px -12px rgba(11, 31, 58, 0.42);
+    }
+    .domain-chip {
+      border-radius: 99px;
+      padding: 6px 14px;
+    }
+    .domain-chip.selected {
+      background: linear-gradient(180deg, #D9262D 0%, #B8171D 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.38),
+        0 6px 14px -4px rgba(200, 30, 36, 0.45);
+    }
+
+    /* Floating Liquid Glass Toast Pill */
+    .toast {
+      background: rgba(11, 31, 58, 0.84);
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-left: 4px solid var(--copper);
+      border-radius: 99px;
+      padding: 12px 22px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.32),
+        0 18px 36px -10px rgba(11, 31, 58, 0.45);
+    }
+
+    @media (max-width: 960px) {
+      .shell { grid-template-columns: 1fr; }
+      .rail {
+        margin: 12px 12px 0;
+        height: auto;
+        top: 0;
+        position: static;
+      }
+    }
+
+    /* Apple HIG Mandatory Accessibility Fallback: Reduced Transparency */
+    @media (prefers-reduced-transparency: reduce) {
+      .rail,
+      .cover,
+      .section-block,
+      .toast {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+      .rail { background: #0B1F3A; }
+      .rail::before { display: none; }
+      .cover, .section-block { background: #FFFFFF; border-color: #D5DFEC; }
+      .toast { background: #0B1F3A; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .rail::before { display: none; }
+      .btn:hover, .preset-btn:hover, .tier-option:hover, .addon-card:hover, .infra-card:hover, .pay-card:hover {
+        transform: none !important;
+      }
+    }
+
+    @media print {
+      body { background: #FFFFFF !important; }
+      .cover, .section-block {
+        background: #FFFFFF !important;
+        backdrop-filter: none !important;
+        box-shadow: none !important;
+        border: 1px solid #D5DFEC !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -761,7 +1004,22 @@
         state.brand = 'identity';
         state.site = 'multipage';
       }
-      render();
+  
+    // Apple Liquid Glass: subtle pointer-reactive specular highlight on the floating navigation rail
+    (function initLiquidGlassSpecular() {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const rail = document.querySelector('.rail');
+      if (!rail) return;
+      rail.addEventListener('pointermove', (e) => {
+        const rect = rail.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        rail.style.setProperty('--mx', x.toFixed(1) + '%');
+        rail.style.setProperty('--my', y.toFixed(1) + '%');
+      }, { passive: true });
+    })();
+
+    render();
     }
 
     function selectModule(mod, tier) {
