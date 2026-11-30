@@ -776,11 +776,28 @@
         </div>
 
         <div class="infra-grid">
+          <button type="button" aria-pressed="false" class="infra-card" id="infra-locaweb" onclick="selectInfra('locaweb')">
+            <div>
+              <span class="badge">Opção 1 • Mais Econômica (BR)</span>
+              <h3>Locaweb (Plano I Anual)</h3>
+              <p class="infra-desc">Provedor brasileiro com suporte 24/7, até 10 contas de e-mail inclusas e domínio grátis no 1º ano.</p>
+              <div class="infra-rows">
+                <div><span>Domínio .com.br</span><strong>Grátis 1º ano</strong></div>
+                <div><span>Hospedagem + 10 E-mails</span><strong>~R$ 11–16/mês</strong></div>
+                <div><span>SSL + Suporte BR</span><strong>24/7 incluso</strong></div>
+              </div>
+            </div>
+            <div class="infra-foot">
+              <div><small>1º Ano</small><strong>~R$ 160/ano</strong></div>
+              <div><small>Média/mês</small><strong>~R$ 13/mês</strong></div>
+            </div>
+          </button>
+
           <button type="button" aria-pressed="false" class="infra-card" id="infra-eco" onclick="selectInfra('eco')">
             <div>
-              <span class="badge">Opção 1 • Econômica</span>
+              <span class="badge">Opção 2 • Econômica</span>
               <h3>Registro.br + Hostinger</h3>
-              <p class="infra-desc">Hospedagem web com as 4 contas de e-mail já inclusas no painel.</p>
+              <p class="infra-desc">Hospedagem web com as 4 contas de e-mail já inclusas no painel e domínio direto no Registro.br.</p>
               <div class="infra-rows">
                 <div><span>Domínio .com.br</span><strong>R$ 40/ano</strong></div>
                 <div><span>Hospedagem + 4 E-mails</span><strong>~R$ 15/mês</strong></div>
@@ -793,9 +810,26 @@
             </div>
           </button>
 
+          <button type="button" aria-pressed="false" class="infra-card" id="infra-hostnet" onclick="selectInfra('hostnet')">
+            <div>
+              <span class="badge">Opção 3 • Cloud Nacional</span>
+              <h3>Hostnet (Combo Cloud 1)</h3>
+              <p class="infra-desc">Infraestrutura Cloud (LXC) nacional com SSL, CDN, SPF/DKIM/DMARC e domínio grátis no 1º ano.</p>
+              <div class="infra-rows">
+                <div><span>Domínio .com.br</span><strong>Grátis 1º ano</strong></div>
+                <div><span>Combo Cloud 1 (anual)</span><strong>R$ 29,95/mês</strong></div>
+                <div><span>E-mails Corporativos</span><strong>Inclusos</strong></div>
+              </div>
+            </div>
+            <div class="infra-foot">
+              <div><small>1º Ano</small><strong>~R$ 359/ano</strong></div>
+              <div><small>Média/mês</small><strong>~R$ 30/mês</strong></div>
+            </div>
+          </button>
+
           <button type="button" aria-pressed="true" class="infra-card selected" id="infra-pro" onclick="selectInfra('pro')">
             <div>
-              <span class="badge">Opção 2 • Custo-Benefício</span>
+              <span class="badge">Opção 4 • Custo-Benefício</span>
               <h3>Registro.br + Zoho / Titan</h3>
               <p class="infra-desc">E-mail profissional dedicado (alta entregabilidade anti-spam) + hospedagem do site.</p>
               <div class="infra-rows">
@@ -812,7 +846,7 @@
 
           <button type="button" aria-pressed="false" class="infra-card" id="infra-google" onclick="selectInfra('google')">
             <div>
-              <span class="badge">Opção 3 • Corporativa</span>
+              <span class="badge">Opção 5 • Corporativa</span>
               <h3>Registro.br + Google Workspace</h3>
               <p class="infra-desc">Gmail corporativo (@sustenty...), 30 GB no Drive por usuário, Meet, Docs e Planilhas.</p>
               <div class="infra-rows">
@@ -824,41 +858,6 @@
             <div class="infra-foot">
               <div><small>1º Ano</small><strong>~R$ 2.044/ano</strong></div>
               <div><small>Média/mês</small><strong>~R$ 170/mês</strong></div>
-            </div>
-          </button>
-
-
-          <button type="button" aria-pressed="false" class="infra-card" id="infra-locaweb" onclick="selectInfra('locaweb')">
-            <div>
-              <span class="badge">Opção 4 • Nacional 24/7</span>
-              <h3>Locaweb (Plano I Anual)</h3>
-              <p class="infra-desc">Provedor brasileiro com suporte 24/7, até 10 contas de e-mail inclusas e domínio grátis no 1º ano.</p>
-              <div class="infra-rows">
-                <div><span>Domínio .com.br</span><strong>Grátis 1º ano</strong></div>
-                <div><span>Hospedagem + 10 E-mails</span><strong>~R$ 11–16/mês</strong></div>
-                <div><span>SSL + Suporte BR</span><strong>24/7 incluso</strong></div>
-              </div>
-            </div>
-            <div class="infra-foot">
-              <div><small>1º Ano</small><strong>~R$ 160/ano</strong></div>
-              <div><small>Média/mês</small><strong>~R$ 13/mês</strong></div>
-            </div>
-          </button>
-
-          <button type="button" aria-pressed="false" class="infra-card" id="infra-hostnet" onclick="selectInfra('hostnet')">
-            <div>
-              <span class="badge">Opção 5 • Cloud Nacional</span>
-              <h3>Hostnet (Combo Cloud 1)</h3>
-              <p class="infra-desc">Infraestrutura Cloud (LXC) nacional com SSL, CDN, SPF/DKIM/DMARC e domínio grátis no 1º ano.</p>
-              <div class="infra-rows">
-                <div><span>Domínio .com.br</span><strong>Grátis 1º ano</strong></div>
-                <div><span>Combo Cloud 1 (anual)</span><strong>R$ 29,95/mês</strong></div>
-                <div><span>E-mails Corporativos</span><strong>Inclusos</strong></div>
-              </div>
-            </div>
-            <div class="infra-foot">
-              <div><small>1º Ano</small><strong>~R$ 359/ano</strong></div>
-              <div><small>Média/mês</small><strong>~R$ 30/mês</strong></div>
             </div>
           </button>
         </div>
