@@ -160,7 +160,17 @@
     .infra-foot strong { color: var(--navy); font-size: 14.5px; font-variant-numeric: tabular-nums; }
     .domain-box { margin-top: 16px; padding: 13px 15px; border-radius: 6px; background: var(--copper-soft); border: 1px solid #F5C2C4; font-size: 12.5px; }
     .domain-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-    .domain-chips span { background: #FFFFFF; border: 1px solid #E8A8AB; padding: 3px 10px; border-radius: 4px; font-family: monospace; font-weight: 700; color: var(--navy); }
+    .domain-chip {
+      background: #FFFFFF; border: 1.5px solid #E8A8AB; padding: 6px 12px; border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; font-weight: 700;
+      color: var(--navy); cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .domain-chip:hover { border-color: var(--copper); background: #FFF8F8; }
+    .domain-chip.selected { background: var(--copper); border-color: var(--copper); color: #FFFFFF; }
+    .domain-chip:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+    .domain-selected-note { margin-top: 10px; font-size: 12px; color: var(--slate); }
+    .domain-selected-note strong { color: var(--navy); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 
     .timeline { display: flex; flex-direction: column; gap: 12px; }
     .milestone { display: grid; grid-template-columns: 88px 1fr 112px; gap: 14px; border: 1px solid var(--border); border-radius: 6px; padding: 14px; background: #FAFBFD; }
@@ -283,6 +293,7 @@
     @media (pointer: coarse) {
       .btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
       .rail-nav a { min-height: 44px; display: flex; align-items: center; }
+      .domain-chip { min-height: 44px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -318,6 +329,7 @@
         <div class="note js-pay-note">50% entrada + 50% entrega</div>
         <div style="font-size:11.5px; color:#C2D2E6; margin-bottom:10px;">
           Infra: <strong class="js-infra-cost" style="color:#FFF;">~R$ 700/ano</strong><br />
+          Domínio: <strong class="js-domain" style="color:#FFF;">sustenty.com.br</strong><br />
           Prazo: <strong class="js-days" style="color:#FFF;">15 dias úteis</strong>
         </div>
         <div id="summary-care-row" style="display:none; justify-content:space-between; margin-bottom:10px; color:#FCA5A5; font-size:11.5px;">
@@ -574,13 +586,14 @@
         </div>
 
         <div class="domain-box">
-          <strong>Sugestões de domínio para validação após emissão do CNPJ:</strong>
-          <div class="domain-chips">
-            <span>sustenty.com.br</span>
-            <span>sustentyresiduos.com.br</span>
-            <span>sustentygestao.com.br</span>
-            <span>sustentyambiental.com.br</span>
+          <strong>Selecione sua sugestão de domínio preferida (para validação após emissão do CNPJ):</strong>
+          <div class="domain-chips" role="group" aria-label="Sugestões de domínio">
+            <button type="button" class="domain-chip selected" data-domain="sustenty.com.br" aria-pressed="true" onclick="selectDomain('sustenty.com.br')">✓ sustenty.com.br</button>
+            <button type="button" class="domain-chip" data-domain="sustentyresiduos.com.br" aria-pressed="false" onclick="selectDomain('sustentyresiduos.com.br')">sustentyresiduos.com.br</button>
+            <button type="button" class="domain-chip" data-domain="sustentygestao.com.br" aria-pressed="false" onclick="selectDomain('sustentygestao.com.br')">sustentygestao.com.br</button>
+            <button type="button" class="domain-chip" data-domain="sustentyambiental.com.br" aria-pressed="false" onclick="selectDomain('sustentyambiental.com.br')">sustentyambiental.com.br</button>
           </div>
+          <div class="domain-selected-note">Domínio preferido selecionado: <strong class="js-domain">sustenty.com.br</strong></div>
         </div>
       </section>
 
@@ -727,6 +740,7 @@
       site: 'onepage',
       addons: { gmb: false, lgpd: false, care: false },
       infra: 'pro',
+      domain: 'sustenty.com.br',
       payment: '5050'
     };
 
@@ -764,6 +778,11 @@
 
     function selectInfra(key) {
       state.infra = key;
+      render();
+    }
+
+    function selectDomain(dom) {
+      state.domain = dom;
       render();
     }
 
@@ -970,6 +989,13 @@
       const infraInfo = DATA.infra[state.infra];
       document.querySelectorAll('.js-infra-name').forEach(el => el.textContent = infraInfo.name);
       document.querySelectorAll('.js-infra-cost').forEach(el => el.textContent = infraInfo.short);
+      document.querySelectorAll('.domain-chip').forEach(el => {
+        const sel = el.dataset.domain === state.domain;
+        el.classList.toggle('selected', sel);
+        el.setAttribute('aria-pressed', String(sel));
+        el.textContent = (sel ? '✓ ' : '') + el.dataset.domain;
+      });
+      document.querySelectorAll('.js-domain').forEach(el => el.textContent = state.domain);
 
       const careRow = document.getElementById('summary-care-row');
       if (careRow) careRow.style.display = state.addons.care ? 'flex' : 'none';
@@ -1003,6 +1029,7 @@
         ``,
         `*Infraestrutura escolhida (pago direto ao provedor):*`,
         `• ${infraInfo.name}: ${infraInfo.yearly}`,
+        `• Domínio preferido: ${state.domain}`,
         ``,
         `Confirmando por aqui, iniciamos a Meta 01 assim que sair o CNPJ!`
       ];
