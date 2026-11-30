@@ -355,7 +355,7 @@
       pointer-events: none;
       background: radial-gradient(
         340px circle at var(--mx, 30%) var(--my, 18%),
-        rgba(255, 255, 255, 0.15),
+        rgba(255, 255, 255, 0.22),
         rgba(255, 255, 255, 0.03) 45%,
         transparent 72%
       );
@@ -1007,20 +1007,6 @@
         state.site = 'multipage';
       }
   
-    // Apple Liquid Glass: subtle pointer-reactive specular highlight on the floating navigation rail
-    (function initLiquidGlassSpecular() {
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const rail = document.querySelector('.rail');
-      if (!rail) return;
-      rail.addEventListener('pointermove', (e) => {
-        const rect = rail.getBoundingClientRect();
-        const x = ((e.clientX - rect.left) / rect.width) * 100;
-        const y = ((e.clientY - rect.top) / rect.height) * 100;
-        rail.style.setProperty('--mx', x.toFixed(1) + '%');
-        rail.style.setProperty('--my', y.toFixed(1) + '%');
-      }, { passive: true });
-    })();
-
     render();
     }
 
@@ -1304,6 +1290,20 @@
     }
 
     render();
+
+    // Apple Liquid Glass: pointer-reactive specular highlight on the floating navigation rail
+    (function initLiquidGlassSpecular() {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const rail = document.querySelector('.rail');
+      if (!rail) return;
+      rail.addEventListener('pointermove', (e) => {
+        const rect = rail.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        rail.style.setProperty('--mx', x.toFixed(1) + '%');
+        rail.style.setProperty('--my', y.toFixed(1) + '%');
+      }, { passive: true });
+    })();
   </script>
 
 </body>
