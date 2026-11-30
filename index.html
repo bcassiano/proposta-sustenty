@@ -147,7 +147,7 @@
     .addon-card p { font-size: 12px; color: var(--slate); }
     .addon-val { font-weight: 700; color: var(--navy); font-size: 13px; font-variant-numeric: tabular-nums; }
 
-    .infra-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .infra-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
     .infra-card { font-family: inherit; color: inherit; text-align: left; width: 100%; background: var(--surface); border: 1.5px solid var(--border); border-radius: 8px; padding: 16px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
     .infra-card.selected { border-color: var(--navy); background: #EDF3FB; }
     .infra-card.selected .badge { background: var(--navy); color: #FFFFFF; }
@@ -769,7 +769,7 @@
         <div class="section-head">
           <div class="section-num">02</div>
           <div>
-            <div class="section-kicker">3 Opções de Infraestrutura</div>
+            <div class="section-kicker">5 Opções de Infraestrutura (Incluindo Provedores Nacionais)</div>
             <h2 class="section-title">Domínio, Hospedagem e 4 E-mails</h2>
             <p class="section-desc">Valores pagos diretamente ao provedor no CNPJ da Sustenty, garantindo 100% de titularidade sem intermediários.</p>
           </div>
@@ -824,6 +824,41 @@
             <div class="infra-foot">
               <div><small>1º Ano</small><strong>~R$ 2.044/ano</strong></div>
               <div><small>Média/mês</small><strong>~R$ 170/mês</strong></div>
+            </div>
+          </button>
+
+
+          <button type="button" aria-pressed="false" class="infra-card" id="infra-locaweb" onclick="selectInfra('locaweb')">
+            <div>
+              <span class="badge">Opção 4 • Nacional 24/7</span>
+              <h3>Locaweb (Plano I Anual)</h3>
+              <p class="infra-desc">Provedor brasileiro com suporte 24/7, até 10 contas de e-mail inclusas e domínio grátis no 1º ano.</p>
+              <div class="infra-rows">
+                <div><span>Domínio .com.br</span><strong>Grátis 1º ano</strong></div>
+                <div><span>Hospedagem + 10 E-mails</span><strong>~R$ 11–16/mês</strong></div>
+                <div><span>SSL + Suporte BR</span><strong>24/7 incluso</strong></div>
+              </div>
+            </div>
+            <div class="infra-foot">
+              <div><small>1º Ano</small><strong>~R$ 160/ano</strong></div>
+              <div><small>Média/mês</small><strong>~R$ 13/mês</strong></div>
+            </div>
+          </button>
+
+          <button type="button" aria-pressed="false" class="infra-card" id="infra-hostnet" onclick="selectInfra('hostnet')">
+            <div>
+              <span class="badge">Opção 5 • Cloud Nacional</span>
+              <h3>Hostnet (Combo Cloud 1)</h3>
+              <p class="infra-desc">Infraestrutura Cloud (LXC) nacional com SSL, CDN, SPF/DKIM/DMARC e domínio grátis no 1º ano.</p>
+              <div class="infra-rows">
+                <div><span>Domínio .com.br</span><strong>Grátis 1º ano</strong></div>
+                <div><span>Combo Cloud 1 (anual)</span><strong>R$ 29,95/mês</strong></div>
+                <div><span>E-mails Corporativos</span><strong>Inclusos</strong></div>
+              </div>
+            </div>
+            <div class="infra-foot">
+              <div><small>1º Ano</small><strong>~R$ 359/ano</strong></div>
+              <div><small>Média/mês</small><strong>~R$ 30/mês</strong></div>
             </div>
           </button>
         </div>
@@ -972,7 +1007,9 @@
       infra: {
         eco:    { name: 'Registro.br + Hostinger (Econômica)', yearly: '~R$ 220/ano (~R$ 18/mês)', short: '~R$ 220/ano' },
         pro:    { name: 'Registro.br + Zoho/Titan (Profissional)', yearly: '~R$ 700/ano (~R$ 58/mês)', short: '~R$ 700/ano' },
-        google: { name: 'Registro.br + Google Workspace (4 contas)', yearly: '~R$ 2.044/ano (~R$ 170/mês)', short: '~R$ 2.044/ano' }
+        google:  { name: 'Registro.br + Google Workspace (4 contas)', yearly: '~R$ 2.044/ano (~R$ 170/mês)', short: '~R$ 2.044/ano' },
+        locaweb: { name: 'Locaweb — Plano I Anual (Nacional 24/7)', yearly: '~R$ 160/ano (~R$ 13/mês no 1º ano)', short: '~R$ 160/ano' },
+        hostnet: { name: 'Hostnet — Combo Cloud 1 Anual (Cloud BR)', yearly: '~R$ 359/ano (~R$ 30/mês no 1º ano)', short: '~R$ 359/ano' }
       }
     };
 
@@ -1195,7 +1232,7 @@
         if (chk) chk.textContent = state.addons[k] ? '✓' : '';
       });
 
-      ['eco', 'pro', 'google'].forEach(k => {
+      ['eco', 'pro', 'google', 'locaweb', 'hostnet'].forEach(k => {
         const el = document.getElementById('infra-' + k);
         if (el) { el.classList.toggle('selected', state.infra === k); el.setAttribute('aria-pressed', String(state.infra === k)); }
       });
